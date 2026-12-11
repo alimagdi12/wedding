@@ -1,0 +1,39 @@
+<section class="section section--burgundy countdown" id="countdown">
+  <app-gold-particles [count]="40" [maxRadius]="1.8" [drift]="0.12" />
+  <div class="grain"></div>
+  <div class="countdown__glow" aria-hidden="true"></div>
+
+  <div class="container">
+    <app-section-heading [title]="w.copy.countdownTitle" tone="light" />
+
+    @if (done()) {
+      <div class="countdown__done" appReveal="scale">
+        <span class="countdown__heart" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><path d="M32 54C16 42 8 33 8 22a12 12 0 0 1 24-3 12 12 0 0 1 24 3c0 11-8 20-24 32z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+        </span>
+        <p class="countdown__done-en en">{{ w.copy.countdownDone.en }}</p>
+        <p class="countdown__done-ar ar-display" dir="rtl" lang="ar">{{ w.copy.countdownDone.ar }}</p>
+      </div>
+    } @else {
+      <div class="countdown__grid" appReveal="stagger" [revealStagger]="0.12" role="timer" aria-live="off">
+        @for (u of units(); track u.key) {
+          <div class="unit">
+            <div class="unit__frame">
+              <div class="unit__value" aria-hidden="true">
+                @for (c of u.chars; track $index) {
+                  <app-roll-digit [value]="c" />
+                }
+              </div>
+              <span class="sr-only">{{ u.value }} {{ u.label.en }}</span>
+            </div>
+            <p class="unit__label en">{{ u.label.en }}</p>
+            <p class="unit__label unit__label--ar ar-display" dir="rtl" lang="ar">{{ u.label.ar }}</p>
+          </div>
+        }
+      </div>
+
+      <p class="countdown__until en" appReveal [revealDelay]="0.4">{{ w.event.dateFull.en }}</p>
+      <p class="countdown__until countdown__until--ar ar" dir="rtl" lang="ar" appReveal [revealDelay]="0.5">{{ w.event.dateFull.ar }}</p>
+    }
+  </div>
+</section>

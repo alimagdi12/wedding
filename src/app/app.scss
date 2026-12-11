@@ -1,0 +1,10 @@
+:host {
+  display: block;
+  min-height: 100svh;
+  background: var(--noir);
+}
+
+main {
+  position: relative;
+  overflow-x: clip;
+}

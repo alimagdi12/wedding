@@ -1,0 +1,80 @@
+<section class="section section--cream gallery" id="memories">
+  <div class="grain"></div>
+  <div class="container">
+    <app-section-heading [title]="w.copy.galleryTitle" [subtitle]="w.copy.gallerySub" />
+
+    <div class="grid">
+      @for (p of photos; track p.src; let i = $index) {
+        <button
+          type="button"
+          class="tile"
+          [class.tile--tall]="p.span === 'tall'"
+          [class.tile--wide]="p.span === 'wide'"
+          appReveal="clip"
+          [revealDelay]="(i % 4) * 0.12"
+          (click)="open(i, $event.currentTarget)"
+          [attr.data-index]="i"
+          [attr.aria-label]="p.alt.en + ' · ' + p.alt.ar"
+        >
+          <picture>
+            <source type="image/webp" [srcset]="p.src + '.webp'" />
+            <img
+              [src]="p.src + '.jpg'"
+              [alt]="p.alt.en + ' · ' + p.alt.ar"
+              [width]="p.width"
+              [height]="p.height"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <span class="tile__frame" aria-hidden="true"></span>
+          @if (p.caption) {
+            <span class="tile__caption" aria-hidden="true">
+              <span class="en">{{ p.caption.en }}</span>
+              <span class="ar-display" dir="rtl" lang="ar">{{ p.caption.ar }}</span>
+            </span>
+          }
+        </button>
+      }
+    </div>
+  </div>
+</section>
+
+@if (current(); as photo) {
+  <div
+    class="lightbox"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="photo.alt.en + ' · ' + photo.alt.ar"
+    data-lenis-prevent
+    (touchstart)="onTouchStart($event)"
+    (touchend)="onTouchEnd($event)"
+  >
+    <div class="lightbox__backdrop" (click)="close()"></div>
+
+    <button type="button" class="lightbox__btn lightbox__close" (click)="close()" aria-label="Close · إغلاق" autofocus>
+      <lucide-icon [img]="icons.close" [size]="22" [strokeWidth]="1.5" />
+    </button>
+    <button type="button" class="lightbox__btn lightbox__nav lightbox__nav--prev" (click)="step(-1)" aria-label="Previous · السابق">
+      <lucide-icon [img]="icons.prev" [size]="26" [strokeWidth]="1.5" />
+    </button>
+    <button type="button" class="lightbox__btn lightbox__nav lightbox__nav--next" (click)="step(1)" aria-label="Next · التالي">
+      <lucide-icon [img]="icons.next" [size]="26" [strokeWidth]="1.5" />
+    </button>
+
+    <figure class="lightbox__figure">
+      <picture>
+        <source type="image/webp" [srcset]="photo.src + '.webp'" />
+        <img #lightboxImg [src]="photo.src + '.jpg'" [alt]="photo.alt.en + ' · ' + photo.alt.ar" decoding="async" />
+      </picture>
+      <figcaption class="lightbox__caption">
+        @if (photo.caption) {
+          <span class="en">{{ photo.caption.en }}</span>
+          <span class="dot">·</span>
+          <span class="ar-display" dir="rtl" lang="ar">{{ photo.caption.ar }}</span>
+        }
+        <span class="lightbox__counter">{{ counter() }}</span>
+      </figcaption>
+    </figure>
+  </div>
+}

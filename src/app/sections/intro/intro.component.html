@@ -1,0 +1,80 @@
+<div class="intro" role="dialog" aria-label="Wedding invitation opening · افتتاح الدعوة">
+  <div class="intro__vignette" #vignette></div>
+  <div class="grain"></div>
+  <div class="intro__particles" #particles>
+    <app-gold-particles [count]="80" [maxRadius]="2.4" />
+  </div>
+
+  <svg class="intro__frame" #frame viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">
+    <path pathLength="1" d="M30 30 H970 V970 H30 Z" vector-effect="non-scaling-stroke" />
+    <path pathLength="1" d="M44 44 H956 V956 H44 Z" vector-effect="non-scaling-stroke" />
+  </svg>
+  <span class="intro__corner tl" aria-hidden="true"></span>
+  <span class="intro__corner tr" aria-hidden="true"></span>
+  <span class="intro__corner br" aria-hidden="true"></span>
+  <span class="intro__corner bl" aria-hidden="true"></span>
+
+  <div class="intro__scene">
+    <div class="env" #env>
+      <div class="env__paper env__back"></div>
+      <div class="env__paper env__lining"></div>
+
+      <div class="card paper gold-frame" #card>
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner br"></span><span class="corner bl"></span>
+        <div class="card__inner">
+          <p class="card__t card__eyebrow en">{{ w.copy.invitationIntro.en }}</p>
+          <p class="card__t card__eyebrow ar" dir="rtl" lang="ar">{{ w.copy.invitationIntro.ar }}</p>
+
+          <div class="card__names">
+            <span class="card__name-en en-script">{{ w.couple.groom.en }}</span>
+            <span class="card__amp">&amp;</span>
+            <span class="card__name-en en-script">{{ w.couple.bride.en }}</span>
+          </div>
+          <p class="card__name-ar ar-script" dir="rtl" lang="ar">{{ w.couple.groom.ar }} و {{ w.couple.bride.ar }}</p>
+
+          <div class="card__t card__rule"><i></i><b></b><i></i></div>
+          <p class="card__t card__date en">{{ w.event.dateFull.en }}</p>
+          <p class="card__t card__date ar" dir="rtl" lang="ar">{{ w.event.dateFull.ar }}</p>
+        </div>
+      </div>
+
+      <div class="env__paper env__pocket"></div>
+      <div class="env__paper env__flap" #flap>
+        <div class="env__flap-face env__flap-front"></div>
+        <div class="env__flap-face env__flap-back"></div>
+      </div>
+      <div class="env__paper env__seal" #seal aria-hidden="true">
+        <svg viewBox="0 0 64 64">
+          <defs>
+            <radialGradient id="sealGrad" cx="35%" cy="30%" r="80%">
+              <stop offset="0" stop-color="#f0e2bf" />
+              <stop offset="0.45" stop-color="#c9a96a" />
+              <stop offset="1" stop-color="#8f6f2f" />
+            </radialGradient>
+          </defs>
+          <circle cx="32" cy="32" r="30" fill="url(#sealGrad)" />
+          <circle cx="32" cy="32" r="24" fill="none" stroke="#7a5d24" stroke-width="0.8" opacity=".7" />
+          <path d="M32 44c-9-6-14-11-14-17a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 6-5 11-14 17z" fill="none" stroke="#5a4218" stroke-width="1.6" stroke-linejoin="round" />
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="intro__actions" #actions>
+    <button type="button" class="btn-gold intro__open" (click)="open(true)">
+      <span class="en">{{ w.copy.openInvitation.en }}</span>
+      <span class="sep">✦</span>
+      <span class="ar" dir="rtl" lang="ar">{{ w.copy.openInvitation.ar }}</span>
+    </button>
+    <button type="button" class="intro__quiet" (click)="open(false)">
+      <span class="en">{{ w.copy.enterQuietly.en }}</span>
+      <span class="dot">·</span>
+      <span class="ar" dir="rtl" lang="ar">{{ w.copy.enterQuietly.ar }}</span>
+    </button>
+  </div>
+
+  <button type="button" class="intro__skip" (click)="skip()">
+    <span class="en">{{ w.copy.skip.en }}</span> · <span class="ar" dir="rtl" lang="ar">{{ w.copy.skip.ar }}</span>
+  </button>
+</div>

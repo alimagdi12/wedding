@@ -1,0 +1,170 @@
+:host {
+  display: block;
+}
+
+.details {
+  overflow: hidden;
+  background:
+    radial-gradient(70% 40% at 50% 0%, rgba(217, 190, 140, 0.2), transparent 70%),
+    var(--ivory);
+}
+
+.details__botanical {
+  position: absolute;
+  top: 0.5rem;
+  right: -0.5rem;
+  opacity: 0.7;
+}
+@media (max-width: 640px) {
+  .details__botanical { width: 28vw; opacity: 0.5; }
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: clamp(0.8rem, 2vw, 1.4rem);
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.fact {
+  position: relative;
+  padding: clamp(1.4rem, 3vw, 2rem) 1.2rem;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(201, 169, 106, 0.4);
+  box-shadow: inset 0 0 0 4px var(--ivory), inset 0 0 0 5px rgba(201, 169, 106, 0.22), 0 24px 40px -30px rgba(59, 15, 26, 0.35);
+  transition: transform 0.6s var(--ease-out), box-shadow 0.6s var(--ease-out);
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: inset 0 0 0 4px var(--ivory), inset 0 0 0 5px rgba(201, 169, 106, 0.4), 0 30px 50px -30px rgba(59, 15, 26, 0.45);
+  }
+}
+
+.fact__icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 0.8rem;
+  border-radius: 50%;
+  color: var(--gold-deep);
+  border: 1px solid rgba(201, 169, 106, 0.5);
+  background: linear-gradient(180deg, #fbf7ee, #efe4cf);
+}
+
+.fact__label {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  .ar { letter-spacing: 0; text-transform: none; font-size: 0.9rem; }
+}
+
+.fact__en {
+  margin: 0.5rem 0 0;
+  font-size: clamp(1.35rem, 3vw, 1.7rem);
+  color: var(--burgundy-deep);
+}
+.fact__ar {
+  margin: 0.1rem 0 0;
+  font-size: clamp(1.25rem, 2.8vw, 1.5rem);
+  color: var(--burgundy);
+}
+
+/* ── Location card ──────────────────────────────────────────── */
+.location {
+  display: grid;
+  grid-template-columns: 1fr;
+  overflow: hidden;
+  background: linear-gradient(135deg, #6a2232 0%, var(--burgundy-deep) 70%);
+  color: var(--ivory);
+  border: 1px solid rgba(217, 190, 140, 0.45);
+  box-shadow: 0 50px 90px -40px rgba(59, 15, 26, 0.7);
+}
+@media (min-width: 860px) {
+  .location {
+    grid-template-columns: minmax(300px, 0.9fr) 1.1fr;
+  }
+}
+
+.location__info {
+  position: relative;
+  padding: clamp(2rem, 5vw, 3.5rem);
+  text-align: center;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(217, 190, 140, 0.25);
+    pointer-events: none;
+  }
+}
+
+.location__eyebrow {
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0 0 1rem;
+  color: var(--champagne);
+  .ar { letter-spacing: 0; text-transform: none; font-size: 0.95rem; }
+}
+
+.location__name {
+  margin: 0;
+  font-size: clamp(1.9rem, 4.5vw, 2.6rem);
+  font-weight: 400;
+  color: var(--ivory);
+  &--ar { font-size: clamp(1.7rem, 4vw, 2.3rem); color: var(--champagne); margin-top: 0.2rem; }
+}
+
+.location__city {
+  margin: 0.6rem 0 0;
+  color: rgba(247, 241, 230, 0.7);
+  letter-spacing: 0.1em;
+  &.ar { margin-top: 0.1rem; letter-spacing: 0; }
+}
+
+.location__btn {
+  margin-top: 1.6rem;
+  text-decoration: none;
+  background: linear-gradient(135deg, #f7f1e6, #e8d9bb);
+  color: var(--burgundy-deep);
+  .sep { color: var(--gold-deep); }
+  .ar { font-size: 1.05rem; }
+  @media (max-width: 420px) {
+    font-size: 0.95rem;
+    .sep { display: none; }
+  }
+}
+
+.location__map {
+  position: relative;
+  min-height: 300px;
+  background: #e9e0cf;
+  iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    filter: sepia(0.25) saturate(0.85) contrast(1.02);
+  }
+}
+.location__map-frame {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(217, 190, 140, 0.6);
+  pointer-events: none;
+}
+@media (min-width: 860px) {
+  .location__map { min-height: 380px; }
+}

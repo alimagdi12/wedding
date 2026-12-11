@@ -1,0 +1,43 @@
+<section class="section section--ivory invitation" id="invitation">
+  <app-botanical class="invitation__botanical invitation__botanical--tl" />
+  <app-botanical class="invitation__botanical invitation__botanical--br" [mirror]="true" [delay]="0.3" />
+
+  <div class="container">
+    <article class="card paper gold-frame" appReveal="scale" [revealDuration]="1.5">
+      <span class="corner tl"></span><span class="corner tr"></span>
+      <span class="corner br"></span><span class="corner bl"></span>
+
+      <div class="card__inner" appReveal="stagger" [revealStagger]="0.12" [revealDelay]="0.5">
+        <p class="card__intro en">{{ w.copy.invitationIntro.en }}</p>
+        <p class="card__intro ar-display" dir="rtl" lang="ar">{{ w.copy.invitationIntro.ar }}</p>
+
+        <h2 class="card__names">
+          <span class="card__name en-script">{{ w.couple.groom.en }}</span>
+          <span class="card__amp" aria-hidden="true">&amp;</span>
+          <span class="card__name en-script">{{ w.couple.bride.en }}</span>
+        </h2>
+        <p class="card__names-ar ar-script" dir="rtl" lang="ar">{{ w.couple.groom.ar }} و {{ w.couple.bride.ar }}</p>
+
+        <p class="card__body en">{{ w.copy.invitationBody.en }}</p>
+        <p class="card__body ar" dir="rtl" lang="ar">{{ w.copy.invitationBody.ar }}</p>
+
+        <app-ornament-divider class="card__divider" />
+
+        <div class="card__when">
+          <p class="card__day en">{{ w.event.dayName.en }}</p>
+          <p class="card__date en">{{ w.event.dateLong.en }}</p>
+          @if (time) {
+            <p class="card__time en">{{ time.en }}</p>
+          }
+          <p class="card__date card__date--ar ar-display" dir="rtl" lang="ar">{{ w.event.dateFull.ar }}</p>
+          @if (time) {
+            <p class="card__time ar" dir="rtl" lang="ar">{{ time.ar }}</p>
+          }
+        </div>
+
+        <p class="card__venue en">{{ w.venue.name.en }}</p>
+        <p class="card__venue card__venue--ar ar-display" dir="rtl" lang="ar">{{ w.venue.name.ar }}</p>
+      </div>
+    </article>
+  </div>
+</section>

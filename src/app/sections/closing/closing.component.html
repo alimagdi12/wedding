@@ -1,0 +1,60 @@
+<section class="section section--burgundy closing" id="closing">
+  <app-gold-particles [count]="70" [maxRadius]="2.2" [drift]="0.16" />
+  <div class="grain"></div>
+
+  <div class="container closing__content">
+    <div class="heart" aria-hidden="true">
+      <span class="heart__glow"></span>
+      <svg viewBox="0 0 120 110">
+        <path
+          class="heart__path"
+          d="M60 100C32 80 10 62 10 38A22 22 0 0 1 60 24a22 22 0 0 1 50 14c0 24-22 42-50 62z"
+          fill="rgba(201,169,106,0)"
+          stroke="url(#heartGold)"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+        />
+        <defs>
+          <linearGradient id="heartGold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f0e2bf" />
+            <stop offset="0.5" stop-color="#c9a96a" />
+            <stop offset="1" stop-color="#a8873f" />
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+
+    <h2 class="closing__title en" appReveal="blur">{{ w.copy.closingTitle.en }}</h2>
+    <p class="closing__title closing__title--ar ar-display" dir="rtl" lang="ar" appReveal="blur" [revealDelay]="0.15">{{ w.copy.closingTitle.ar }}</p>
+
+    <p class="closing__body en" appReveal [revealDelay]="0.3">{{ w.copy.closingBody.en }}</p>
+    <p class="closing__body ar" dir="rtl" lang="ar" appReveal [revealDelay]="0.4">{{ w.copy.closingBody.ar }}</p>
+
+    <app-ornament-divider class="closing__divider" color="var(--champagne)" />
+
+    <div class="closing__sign" appReveal="stagger" [revealStagger]="0.15">
+      <p class="closing__with">
+        <span class="en">{{ w.copy.withLove.en }}</span>
+        <span class="ar" dir="rtl" lang="ar">{{ w.copy.withLove.ar }}</span>
+      </p>
+      <p class="closing__names en-script">{{ w.couple.groom.en }} &amp; {{ w.couple.bride.en }}</p>
+      <p class="closing__names closing__names--ar ar-script" dir="rtl" lang="ar">{{ w.couple.groom.ar }} و {{ w.couple.bride.ar }}</p>
+      <p class="closing__date">
+        <span class="en">{{ w.event.dateFull.en }}</span>
+        <span class="dot">·</span>
+        <span class="ar" dir="rtl" lang="ar">{{ w.event.dateFull.ar }}</span>
+      </p>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p class="footer__line">
+      <span class="en">{{ w.couple.groom.en }} &amp; {{ w.couple.bride.en }} · {{ year }}</span>
+    </p>
+    @if (w.music.credit) {
+      <p class="footer__credit">
+        <a [href]="w.music.creditUrl" target="_blank" rel="noopener noreferrer">{{ w.music.credit }}</a>
+      </p>
+    }
+  </footer>
+</section>

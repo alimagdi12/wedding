@@ -1,0 +1,46 @@
+<section class="hero" id="top" aria-label="{{ w.copy.kicker.en }} · {{ w.copy.kicker.ar }}">
+  <div class="hero__media" #media>
+    <picture>
+      <source media="(max-width: 767px), (orientation: portrait)" type="image/webp" [srcset]="w.media.hero.portrait + '.webp'" />
+      <source media="(max-width: 767px), (orientation: portrait)" type="image/jpeg" [srcset]="w.media.hero.portrait + '.jpg'" />
+      <source type="image/webp" [srcset]="w.media.hero.landscape + '.webp'" />
+      <img [src]="w.media.hero.landscape + '.jpg'" [alt]="w.media.hero.alt.en + ' · ' + w.media.hero.alt.ar" fetchpriority="high" decoding="async" />
+    </picture>
+  </div>
+  <div class="hero__overlay"></div>
+  <div class="grain"></div>
+  <app-gold-particles class="hero__particles" [count]="55" [maxRadius]="2" [drift]="0.14" />
+
+  <app-botanical class="hero__botanical hero__botanical--tl" trigger="manual" />
+  <app-botanical class="hero__botanical hero__botanical--br" trigger="manual" [mirror]="true" />
+
+  <div class="hero__content container" #content>
+    <p class="hero__kicker eyebrow">{{ w.copy.kicker.en }}</p>
+    <p class="hero__kicker hero__kicker-ar ar-display" dir="rtl" lang="ar">{{ w.copy.kicker.ar }}</p>
+
+    <h1 class="hero__names">
+      <span class="hero__name-en en-script">{{ w.couple.groom.en }}</span>
+      <span class="hero__amp" aria-hidden="true">&amp;</span>
+      <span class="hero__name-en en-script">{{ w.couple.bride.en }}</span>
+    </h1>
+    <p class="hero__names-ar ar-script" dir="rtl" lang="ar">{{ w.couple.groom.ar }} و {{ w.couple.bride.ar }}</p>
+
+    <div class="hero__rule" aria-hidden="true">
+      <span class="hero__line"></span>
+      <span class="hero__diamond"></span>
+      <span class="hero__line"></span>
+    </div>
+
+    <p class="hero__reveal hero__headline en">{{ w.copy.headline.en }}</p>
+    <p class="hero__reveal hero__headline hero__headline--ar ar-display" dir="rtl" lang="ar">{{ w.copy.headline.ar }}</p>
+
+    <p class="hero__reveal hero__date en">{{ w.event.dateFull.en }}</p>
+    <p class="hero__reveal hero__date hero__date--ar ar" dir="rtl" lang="ar">{{ w.event.dateFull.ar }}</p>
+  </div>
+
+  <button type="button" class="hero__scroll" (click)="scrollDown()" [attr.aria-label]="w.copy.scroll.en + ' · ' + w.copy.scroll.ar">
+    <span class="hero__scroll-text en">{{ w.copy.scroll.en }}</span>
+    <span class="hero__scroll-line"><i></i></span>
+    <span class="hero__scroll-text ar" dir="rtl" lang="ar">{{ w.copy.scroll.ar }}</span>
+  </button>
+</section>

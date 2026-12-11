@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Great+Vibes&display=swap" rel="stylesheet" />
+<style>
+  html, body { margin: 0; }
+  .card {
+    position: relative; width: 1920px; height: 1080px; overflow: hidden;
+    display: grid; place-items: center; text-align: center;
+    color: #f7f1e6; font-family: 'Cormorant Garamond', serif;
+    background: radial-gradient(120% 90% at 50% 25%, #4a1522 0%, #24090f 50%, #110a0d 100%);
+  }
+  .card.light {
+    color: #2a1f1c;
+    background: radial-gradient(90% 70% at 50% 0%, rgba(217,190,140,.25), transparent 70%), #f7f1e6;
+  }
+  .frame { position: absolute; inset: 44px; border: 1px solid rgba(201,169,106,.7); }
+  .frame2 { position: absolute; inset: 58px; border: 1px solid rgba(201,169,106,.35); }
+  .corner { position: absolute; width: 90px; height: 90px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60' fill='none' stroke='%23d9be8c'%3E%3Cpath d='M2 58V14Q2 2 14 2h44' stroke-width='1.3'/%3E%3Cpath d='M9 58V19q0-10 10-10h39' stroke-width='.7' opacity='.75'/%3E%3Cpath d='M14 14c6-6 14-4 16 4-8 2-14-1-16-4Z' fill='%23d9be8c' opacity='.9'/%3E%3Cpath d='M14 14c-6 6-4 14 4 16 2-8-1-14-4-16Z' fill='%23d9be8c' opacity='.9'/%3E%3Ccircle cx='13' cy='13' r='1.8' fill='%23d9be8c'/%3E%3C/svg%3E") no-repeat center / contain; }
+  .tl { top: 36px; left: 36px; } .tr { top: 36px; right: 36px; transform: rotate(90deg); }
+  .br { bottom: 36px; right: 36px; transform: rotate(180deg); } .bl { bottom: 36px; left: 36px; transform: rotate(270deg); }
+  .glow { position: absolute; left: 50%; top: 50%; width: 1100px; height: 700px; transform: translate(-50%,-50%);
+    background: radial-gradient(ellipse, rgba(201,169,106,.22), transparent 60%); }
+  .eyebrow { font-size: 30px; letter-spacing: .4em; text-transform: uppercase; color: #d9be8c; margin: 0; }
+  .eyebrow-ar { font-family: 'Amiri', serif; font-size: 40px; color: #d9be8c; margin: 6px 0 0; direction: rtl; }
+  .names { font-family: 'Great Vibes', cursive; font-size: 210px; line-height: 1; margin: 28px 0 0;
+    background: linear-gradient(100deg,#a8873f,#d9be8c 22%,#f3e7c6 42%,#c9a96a 58%,#f0e2bf 78%,#a8873f);
+    -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .2em; }
+  .names-ar { font-family: 'Aref Ruqaa', serif; font-size: 120px; direction: rtl; color: #f0e2bf; margin: 10px 0 0; line-height: 1.4; }
+  .rule { display: flex; align-items: center; justify-content: center; gap: 18px; margin: 34px auto 0; }
+  .rule i { display: block; width: 220px; height: 1px; background: linear-gradient(90deg,transparent,#c9a96a,transparent); }
+  .rule b { display: block; width: 12px; height: 12px; background: #c9a96a; transform: rotate(45deg); box-shadow: 0 0 16px rgba(217,190,140,.8); }
+  .date { font-size: 46px; letter-spacing: .3em; text-transform: uppercase; margin: 38px 0 0; color: #f7f1e6; }
+  .date-ar { font-family: 'Amiri', serif; font-size: 52px; direction: rtl; margin: 4px 0 0; color: #d9be8c; }
+  .venue { font-size: 38px; letter-spacing: .34em; text-transform: uppercase; margin: 30px 0 0; color: #d9be8c; }
+  .venue-ar { font-family: 'Amiri', serif; font-size: 46px; direction: rtl; margin: 2px 0 0; color: #f7f1e6; }
+  .tag { font-family: 'Great Vibes', cursive; font-size: 120px; color: #f7f1e6; margin: 0; line-height: 1.1; }
+  .tag-ar { font-family: 'Aref Ruqaa', serif; font-size: 84px; direction: rtl; color: #d9be8c; margin: 6px 0 0; }
+  .dust { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,246,225,.95), rgba(217,190,140,.35) 40%, transparent 70%); }
+</style>
+</head>
+<body>
+<div class="card" id="title">
+  <div class="glow"></div>
+  <div class="frame"></div><div class="frame2"></div>
+  <span class="corner tl"></span><span class="corner tr"></span><span class="corner br"></span><span class="corner bl"></span>
+  <div>
+    <p class="eyebrow">Our Story</p>
+    <p class="eyebrow-ar">حكايتنا</p>
+    <p class="names">Ali &amp; Asmaa</p>
+    <p class="names-ar">علي و اسماء</p>
+    <div class="rule"><i></i><b></b><i></i></div>
+    <p class="date">Two Hearts · One Story · Forever</p>
+    <p class="date-ar">قلبان، حكاية واحدة، وعمر من الحب</p>
+  </div>
+</div>
+
+<div class="card" id="end">
+  <div class="glow"></div>
+  <div class="frame"></div><div class="frame2"></div>
+  <span class="corner tl"></span><span class="corner tr"></span><span class="corner br"></span><span class="corner bl"></span>
+  <div>
+    <p class="tag">See you there</p>
+    <p class="tag-ar">بانتظاركم في ليلة العمر</p>
+    <div class="rule"><i></i><b></b><i></i></div>
+    <p class="date">Friday, December 25, 2026</p>
+    <p class="date-ar">الجمعة، ٢٥ ديسمبر ٢٠٢٦</p>
+    <p class="venue">Garden Elnoras</p>
+    <p class="venue-ar">جاردن النوراس</p>
+  </div>
+</div>
+
+<div class="card" id="black" style="background:#110a0d"></div>
+
+<script>
+  // scatter golden dust on the dark cards
+  for (const id of ['title', 'end']) {
+    const c = document.getElementById(id);
+    for (let i = 0; i < 90; i++) {
+      const d = document.createElement('span'); d.className = 'dust';
+      const s = 3 + Math.random() * 9;
+      d.style.cssText = `left:${Math.random()*1920}px;top:${Math.random()*1080}px;width:${s}px;height:${s}px;opacity:${.25+Math.random()*.6}`;
+      c.appendChild(d);
+    }
+  }
+</script>
+</body>
+</html>

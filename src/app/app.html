@@ -1,0 +1,17 @@
+@if (w.intro.enabled && !state.introDone()) {
+  <app-intro />
+}
+
+<main [attr.inert]="state.siteRevealed() ? null : ''" [attr.aria-hidden]="state.siteRevealed() ? null : 'true'">
+  <app-hero />
+  <app-invitation />
+  <app-countdown />
+  <app-gallery />
+  <app-film />
+  <app-interlude />
+  <app-details />
+  <app-closing />
+</main>
+
+<app-music-control />
+<app-back-to-top />

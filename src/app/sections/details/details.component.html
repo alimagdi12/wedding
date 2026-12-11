@@ -1,0 +1,56 @@
+<section class="section section--ivory details" id="details">
+  <app-botanical class="details__botanical" [mirror]="true" />
+
+  <div class="container">
+    <app-section-heading [title]="w.copy.detailsTitle" [subtitle]="w.copy.detailsSub" />
+
+    <div class="facts" appReveal="stagger" [revealStagger]="0.14">
+      @for (f of facts; track f.label.en) {
+        <div class="fact">
+          <span class="fact__icon" aria-hidden="true">
+            <lucide-icon [img]="f.icon" [size]="24" [strokeWidth]="1.3" />
+          </span>
+          <p class="fact__label">
+            <span class="en">{{ f.label.en }}</span>
+            <span class="ar" dir="rtl" lang="ar">{{ f.label.ar }}</span>
+          </p>
+          <p class="fact__en en">{{ f.value.en }}</p>
+          <p class="fact__ar ar-display" dir="rtl" lang="ar">{{ f.value.ar }}</p>
+        </div>
+      }
+    </div>
+
+    <article class="location" appReveal="scale" [revealDuration]="1.4">
+      <div class="location__info">
+        <p class="eyebrow location__eyebrow">
+          <span class="en">Location</span>
+          <span class="ar" dir="rtl" lang="ar">الموقع</span>
+        </p>
+        <h3 class="location__name en">{{ w.venue.name.en }}</h3>
+        <p class="location__name location__name--ar ar-display" dir="rtl" lang="ar">{{ w.venue.name.ar }}</p>
+        <p class="location__city en">{{ w.venue.city.en }}</p>
+        <p class="location__city ar" dir="rtl" lang="ar">{{ w.venue.city.ar }}</p>
+
+        <a class="btn-gold location__btn" [href]="w.venue.mapsUrl" target="_blank" rel="noopener noreferrer">
+          <lucide-icon [img]="icons.directions" [size]="18" [strokeWidth]="1.6" />
+          <span class="en">{{ w.copy.directions.en }}</span>
+          <span class="sep">|</span>
+          <span class="ar" dir="rtl" lang="ar">{{ w.copy.directions.ar }}</span>
+        </a>
+      </div>
+
+      @if (w.venue.showEmbeddedMap) {
+        <div class="location__map">
+          <iframe
+            [src]="mapUrl"
+            title="Map · الخريطة — {{ w.venue.name.en }}"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            allowfullscreen
+          ></iframe>
+          <span class="location__map-frame" aria-hidden="true"></span>
+        </div>
+      }
+    </article>
+  </div>
+</section>

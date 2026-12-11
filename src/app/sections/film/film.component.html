@@ -1,0 +1,54 @@
+<section class="section section--noir film" id="film">
+  <div class="grain"></div>
+  <div class="film__spot" aria-hidden="true"></div>
+
+  <div class="container">
+    <app-section-heading [title]="w.copy.filmTitle" [subtitle]="w.copy.filmSub" tone="light" />
+
+    <figure class="screen" appReveal="scale" [revealDuration]="1.5" [class.is-started]="started()">
+      <span class="screen__corner tl" aria-hidden="true"></span>
+      <span class="screen__corner tr" aria-hidden="true"></span>
+      <span class="screen__corner br" aria-hidden="true"></span>
+      <span class="screen__corner bl" aria-hidden="true"></span>
+
+      <div class="screen__media" [style.aspect-ratio]="film.width + ' / ' + film.height">
+        <video
+          #video
+          [poster]="film.poster + '.jpg'"
+          preload="metadata"
+          playsinline
+          [controls]="started()"
+          (play)="onPlay()"
+          (pause)="onPause()"
+          (ended)="onEnded()"
+        >
+          <source [src]="film.src" type="video/mp4" />
+        </video>
+
+        @if (!started()) {
+          <button type="button" class="screen__play" (click)="play()" aria-label="Play our film · تشغيل الفيلم">
+            <span class="screen__play-ring" aria-hidden="true"></span>
+            <span class="screen__play-btn" aria-hidden="true">
+              <lucide-icon [img]="icons.play" [size]="30" [strokeWidth]="1.4" />
+            </span>
+            <span class="screen__play-label">
+              <span class="en">Play</span>
+              <span class="ar-display" dir="rtl" lang="ar">شاهد الفيلم</span>
+            </span>
+          </button>
+        }
+      </div>
+
+      <figcaption class="screen__caption">
+        <span class="screen__title">
+          <span class="en-script">{{ w.couple.groom.en }} &amp; {{ w.couple.bride.en }}</span>
+          <span class="dot">·</span>
+          <span class="ar-script" dir="rtl" lang="ar">{{ w.couple.groom.ar }} و {{ w.couple.bride.ar }}</span>
+        </span>
+        <button type="button" class="screen__fs" (click)="fullscreen()" aria-label="Fullscreen · ملء الشاشة">
+          <lucide-icon [img]="icons.fullscreen" [size]="18" [strokeWidth]="1.5" />
+        </button>
+      </figcaption>
+    </figure>
+  </div>
+</section>
